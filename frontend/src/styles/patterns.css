@@ -1,0 +1,53 @@
+.ef-dot-grid {
+  background-image: radial-gradient(var(--ef-border-light) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ef-diagonal-track {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(25, 25, 25, 0.04) 6px,
+    rgba(25, 25, 25, 0.04) 7px
+  );
+}
+
+.ef-chromatic-rule {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--ef-accent-yellow) 0%,
+    var(--ef-accent-yellow) 45%,
+    var(--ef-accent-cyan) 75%,
+    var(--ef-accent-magenta) 100%
+  );
+}
+
+.ef-telemetry-tag {
+  font-family: var(--ef-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ef-text-muted);
+}
+
+@keyframes ef-pulse-rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.ef-rec-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ef-accent-yellow);
+  border: 1px solid var(--ef-ink-black);
+  animation: ef-pulse-rec 2.2s infinite ease-in-out;
+}

@@ -1,0 +1,52 @@
+:root {
+  /* Neutrals (from endfield-ui-style) */
+  --ef-bg-white: #ffffff;
+  --ef-bg-surface: #fafafa;
+  --ef-bg-muted: #f2f2f2;
+  --ef-bg-rail: #e6e6e6;
+  --ef-border-light: #d9d9d9;
+  --ef-border-subtle: #e6e6e6;
+  --ef-border-mid: #8f8f8f;
+
+  /* Dark Ink */
+  --ef-ink-black: #000000;
+  --ef-ink-primary: #191919;
+  --ef-ink-heading: #141414;
+  --ef-ink-dark-btn: #383838;
+  --ef-ink-charcoal: #414348;
+
+  /* Text Grays */
+  --ef-text-muted: #7c7c7c;
+  --ef-text-secondary: #808080;
+  --ef-text-subtle: #999999;
+  --ef-text-dim: #b3b3b3;
+  --ef-text-disabled: #666666;
+  --ef-text-on-dark: #eeeeee;
+
+  /* Signature Accent */
+  --ef-accent-yellow: #fffa00;
+  --ef-accent-cyan: #00d2ff;
+  --ef-accent-magenta: #ff2e93;
+
+  /* Semantic Status */
+  --ef-danger: #dc2626;
+  --ef-danger-bg: #fee2e2;
+  --ef-success: #166534;
+  --ef-success-bg: #dcfce7;
+  --ef-info: #1d4ed8;
+  --ef-info-bg: #dbeafe;
+
+  /* Typography */
+  --ef-font-display: 'Space Grotesk', system-ui, sans-serif;
+  --ef-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ef-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radius (sharp tactical 0-2px; pill only for toggles/avatars) */
+  --ef-radius-none: 0px;
+  --ef-radius-sm: 2px;
+  --ef-radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --ef-rail-width: 68px;
+  --ef-topbar-height: 58px;
+}

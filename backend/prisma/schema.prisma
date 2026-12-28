@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(uuid())
+  name         String
+  email        String      @unique
+  passwordHash String      @map("password_hash")
+  role         String      @default("owner")
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  topics     Topic[]
+  concepts   Concept[]
+  reviewLogs ReviewLog[]
+
+  @@map("users")
+}
+
+model Topic {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  name        String
+  slug        String    @unique
+  description String?
+  colorAccent String    @default("#FFFA00") @map("color_accent")
+  icon        String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  concepts Concept[]
+
+  @@map("topics")
+}
+
+model Concept {
+  id             String    @id @default(uuid())
+  userId         String    @map("user_id")
+  topicId        String    @map("topic_id")
+  title          String
+  slug           String    @unique
+  summary        String
+  whenToUse      String?   @map("when_to_use")
+  contentMd      String    @map("content_md")
+  codeSnippet    String?   @map("code_snippet")
+  codeLang       String    @default("jsx") @map("code_lang")
+  gotchas        String?
+  masteryLevel   String    @default("learning") @map("mastery_level")
+  status         String    @default("published")
+  isPinned       Boolean   @default(false) @map("is_pinned")
+  lastReviewedAt DateTime? @map("last_reviewed_at")
+  nextReviewAt   DateTime? @map("next_review_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  topic       Topic        @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  conceptTags ConceptTag[]
+  flashcards  Flashcard[]
+  resources   Resource[]
+
+  @@index([topicId, status])
+  @@index([nextReviewAt])
+  @@map("concepts")
+}
+
+model Tag {
+  id   String @id @default(uuid())
+  name String @unique
+  slug String @unique
+
+  conceptTags ConceptTag[]
+
+  @@map("tags")
+}
+
+model ConceptTag {
+  conceptId String @map("concept_id")
+  tagId     String @map("tag_id")
+
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([conceptId, tagId])
+  @@map("concept_tags")
+}
+
+model Flashcard {
+  id           String   @id @default(uuid())
+  conceptId    String   @map("concept_id")
+  question     String
+  answer       String
+  hint         String?
+  easeFactor   Float    @default(2.5) @map("ease_factor")
+  intervalDays Int      @default(0) @map("interval_days")
+  repetitions  Int      @default(0)
+  nextReviewAt DateTime @default(now()) @map("next_review_at")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  concept    Concept     @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+  reviewLogs ReviewLog[]
+
+  @@index([nextReviewAt])
+  @@map("flashcards")
+}
+
+model ReviewLog {
+  id               String   @id @default(uuid())
+  userId           String   @map("user_id")
+  flashcardId      String   @map("flashcard_id")
+  rating           String
+  previousInterval Int      @map("previous_interval")
+  newInterval      Int      @map("new_interval")
+  reviewedAt       DateTime @default(now()) @map("reviewed_at")
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flashcard Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  @@index([userId, reviewedAt])
+  @@map("review_logs")
+}
+
+model Resource {
+  id           String   @id @default(uuid())
+  conceptId    String   @map("concept_id")
+  title        String
+  url          String
+  resourceType String   @default("docs") @map("resource_type")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  concept Concept @relation(fields: [conceptId], references: [id], onDelete: Cascade)
+
+  @@map("resources")
+}
